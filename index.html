@@ -44,7 +44,7 @@ input[type=range]{width:100%;accent-color:var(--accent);min-height:28px}
 <body>
 <main>
 <h1>週刊 海外バズ実況ランキング</h1>
-<p class="note"><span class="badge">サンプルデータ</span> 集計期間 <span id="period"></span>。実データへの差し替えは付属の weekly_ranking.py が行います。</p>
+<p class="note"><span class="badge">実データ</span> 集計期間 <span id="period"></span>。実データへの差し替えは付属の weekly_ranking.py が行います。</p>
 
 <details>
 <summary>スコアの重みを調整する</summary>
@@ -66,16 +66,168 @@ input[type=range]{width:100%;accent-color:var(--accent);min-height:28px}
 
 <script>
 /*DATA_START*/
-const META = {period: "12/13〜12/19(サンプル)"};
+const META = {"period": "12/13〜12/19"};
 const DATA = [
-{title:"世界記録の瞬間、配信者が椅子から転げ落ちる",ch:"NovaSprint",plat:"YouTube",views:1850000,subs:240000,likes:151000,comments:9800,topic:9800,fit:0.95,ok:true,ts:"41:12〜42:35",reason:"言葉が通じなくても伝わる絶叫リアクション。前後の文脈なしで1分半に収まる。"},
-{title:"ボス戦で見つけた隠しバグが配信中に発覚",ch:"PixelHarbor",plat:"Reddit",views:620000,subs:90000,likes:48000,comments:3100,topic:21400,fit:0.8,ok:true,ts:"1:03:40〜1:06:10",reason:"海外掲示板で急上昇。バグの再現手順を字幕で補うと日本でも通用する。"},
-{title:"視聴者参加ホラーで全員が同時に叫ぶ",ch:"MoonLantern",plat:"Twitch",views:410000,subs:610000,likes:22000,comments:5200,topic:7300,fit:0.9,ok:false,ts:"22:05〜23:20",reason:"チャットの流れとリアクションが同期していて切り抜き映えする。要・許諾確認。"},
-{title:"初見プレイで最難関ステージを一発クリア",ch:"KettleKnight",plat:"YouTube",views:2900000,subs:1900000,likes:210000,comments:11500,topic:11500,fit:0.55,ok:true,ts:"58:00〜1:02:30",reason:"再生数は最大だが4分以上かかり、前提知識も必要。ダイジェスト向き。"},
-{title:"ゲーム内で偶然開いた結婚式にゲストとして参加",ch:"OrbitOtter",plat:"Twitch",views:330000,subs:75000,likes:19000,comments:2400,topic:12900,fit:0.85,ok:true,ts:"15:30〜17:45",reason:"小規模チャンネルの突発ヒット。ほのぼの系で言語依存が低い。"},
-{title:"対戦相手が実は元世界王者だった展開",ch:"GlitchGarden",plat:"YouTube",views:760000,subs:520000,likes:61000,comments:4300,topic:4300,fit:0.7,ok:true,ts:"33:20〜36:00",reason:"種明かしの驚きが核。字幕で背景説明を足すと理解しやすい。"},
-{title:"配信中に猫がキーボード上を歩いてゲームが進む",ch:"BiscuitBytes",plat:"Reddit",views:280000,subs:31000,likes:36000,comments:1700,topic:30500,fit:0.92,ok:true,ts:"07:10〜07:55",reason:"45秒で完結。猫は国境を越える。Redditで圧倒的な支持。"},
-{title:"2時間かけたクラフトが一瞬で崩壊する",ch:"ForgeFolk",plat:"YouTube",views:540000,subs:410000,likes:38000,comments:3900,topic:3900,fit:0.75,ok:false,ts:"1:48:15〜1:50:40",reason:"絶望から笑いへの落差が良い。前半の積み上げ説明が必要。要・許諾確認。"}
+ {
+  "title": "SOMOS CAMPEÕES DO MUNDO! | VLOG FURIA NO MAJOR SINGAPURA 2026",
+  "ch": "FURIA CS",
+  "plat": "YouTube",
+  "views": 440470,
+  "subs": 135000,
+  "likes": 25920,
+  "comments": 926,
+  "topic": 926,
+  "fit": 0.5,
+  "ts": "42:25〜43:30",
+  "t0": 2545,
+  "reason": "(要約なし: ANTHROPIC_API_KEY 未設定)",
+  "url": "https://www.youtube.com/watch?v=C74zNXjbkBI",
+  "ok": false
+ },
+ {
+  "title": "I Secretly Made a Viral Game",
+  "ch": "Dani",
+  "plat": "YouTube",
+  "views": 5092934,
+  "subs": 3700000,
+  "likes": 453986,
+  "comments": 58070,
+  "topic": 58070,
+  "fit": 0.5,
+  "ts": "39:55〜41:00",
+  "t0": 2395,
+  "reason": "(要約なし: ANTHROPIC_API_KEY 未設定)",
+  "url": "https://www.youtube.com/watch?v=-sGBeJfB8MU",
+  "ok": false
+ },
+ {
+  "title": "Was Rockstar Lying About GTA6's Rooftops and Alleys?",
+  "ch": "Any Austin",
+  "plat": "YouTube",
+  "views": 3780189,
+  "subs": 1710000,
+  "likes": 73869,
+  "comments": 5549,
+  "topic": 5549,
+  "fit": 0.5,
+  "ts": "22:25〜23:30",
+  "t0": 1345,
+  "reason": "(要約なし: ANTHROPIC_API_KEY 未設定)",
+  "url": "https://www.youtube.com/watch?v=mTolQeOISoA",
+  "ok": false
+ },
+ {
+  "title": "ICH baue ALLEINE eine GANZE PYRAMIDE?!...",
+  "ch": "Tubert",
+  "plat": "YouTube",
+  "views": 40637,
+  "subs": 26200,
+  "likes": 911,
+  "comments": 41,
+  "topic": 41,
+  "fit": 0.5,
+  "ts": "00:00〜01:00",
+  "t0": 0,
+  "reason": "(要約なし: ANTHROPIC_API_KEY 未設定)",
+  "url": "https://www.youtube.com/watch?v=iXQxT-odfCQ",
+  "ok": false
+ },
+ {
+  "title": "CAI NO CASTELO COM O NOVO PERSONAGEM FREY SOLO VS SQUAD E ESSE FOI O RESULTADO!! FREE FIRE",
+  "ch": "FREITAS",
+  "plat": "YouTube",
+  "views": 242378,
+  "subs": 3630000,
+  "likes": 30344,
+  "comments": 261,
+  "topic": 261,
+  "fit": 0.5,
+  "ts": "06:55〜08:00",
+  "t0": 415,
+  "reason": "(要約なし: ANTHROPIC_API_KEY 未設定)",
+  "url": "https://www.youtube.com/watch?v=Ng48jWBcrDs",
+  "ok": false
+ },
+ {
+  "title": "100,000 Player Minecraft War: Nether VS Overworld",
+  "ch": "Parrot",
+  "plat": "YouTube",
+  "views": 2508152,
+  "subs": 4690000,
+  "likes": 118584,
+  "comments": 40959,
+  "topic": 40959,
+  "fit": 0.5,
+  "ts": "39:55〜41:00",
+  "t0": 2395,
+  "reason": "(要約なし: ANTHROPIC_API_KEY 未設定)",
+  "url": "https://www.youtube.com/watch?v=y8ZDtmZK56M",
+  "ok": false
+ },
+ {
+  "title": "FINALMENTE DERROTAMOS A MOMMY LONG LEGS!!! *Poppy Play Time 2",
+  "ch": "Potetos Games",
+  "plat": "YouTube",
+  "views": 542230,
+  "subs": 519000,
+  "likes": 8347,
+  "comments": 720,
+  "topic": 720,
+  "fit": 0.5,
+  "ts": "14:25〜15:30",
+  "t0": 865,
+  "reason": "(要約なし: ANTHROPIC_API_KEY 未設定)",
+  "url": "https://www.youtube.com/watch?v=HeIV8Jfev6E",
+  "ok": false
+ },
+ {
+  "title": "Good Game - FINAL LIFE #8",
+  "ch": "GeminiTay",
+  "plat": "YouTube",
+  "views": 294247,
+  "subs": 2250000,
+  "likes": 23564,
+  "comments": 2607,
+  "topic": 2607,
+  "fit": 0.5,
+  "ts": "10:25〜11:30",
+  "t0": 625,
+  "reason": "(要約なし: ANTHROPIC_API_KEY 未設定)",
+  "url": "https://www.youtube.com/watch?v=yvyK7NRCRAg",
+  "ok": false
+ },
+ {
+  "title": "Final Life: Episode 8 - THE FINALE!",
+  "ch": "Grian",
+  "plat": "YouTube",
+  "views": 908522,
+  "subs": 8930000,
+  "likes": 74954,
+  "comments": 7790,
+  "topic": 7790,
+  "fit": 0.5,
+  "ts": "89:45:55〜89:47:00",
+  "t0": 323155,
+  "reason": "(要約なし: ANTHROPIC_API_KEY 未設定)",
+  "url": "https://www.youtube.com/watch?v=Z3qC5jLnVIw",
+  "ok": false
+ },
+ {
+  "title": "GTA 6 - LE JEU LE PLUS SURNOTÉ DE L'HISTOIRE",
+  "ch": "Sheshounet",
+  "plat": "YouTube",
+  "views": 667327,
+  "subs": 1240000,
+  "likes": 32730,
+  "comments": 1866,
+  "topic": 1866,
+  "fit": 0.5,
+  "ts": "41:25〜42:30",
+  "t0": 2485,
+  "reason": "(要約なし: ANTHROPIC_API_KEY 未設定)",
+  "url": "https://www.youtube.com/watch?v=k2cgEpl0tlE",
+  "ok": false
+ }
 ];
 /*DATA_END*/
 
