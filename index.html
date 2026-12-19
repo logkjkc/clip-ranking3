@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>週刊 海外バズ実況ランキング</title>
+<meta name="claude:search" content="海外のゲーム実況動画を毎週スコアリングして、切り抜きにおすすめの順にランキングするスマホ向けページ。バズ度・反応・話題性・切り抜き適性の重みをスライダーで変えると順位が即座に入れ替わる。表示中のデータはサンプル。">
+<style>
+:root{--bg:#f2f4fb;--card:#fff;--ink:#161a33;--sub:#5d6486;--line:#dde1f0;--accent:#3a3fd6;--accent2:#e8eaff;--ok:#12805c;--ng:#a15c00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12142a;--card:#1c2040;--ink:#eceefc;--sub:#9aa2cc;--line:#2d3360;--accent:#8e93ff;--accent2:#272c5c;--ok:#4fd1a0;--ng:#f0b45a}}
+:root[data-theme="dark"]{--bg:#12142a;--card:#1c2040;--ink:#eceefc;--sub:#9aa2cc;--line:#2d3360;--accent:#8e93ff;--accent2:#272c5c;--ok:#4fd1a0;--ng:#f0b45a}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;line-height:1.3;margin:4px 0 4px}
+.note{font-size:12.5px;color:var(--sub);margin:0 0 16px}
+.badge{display:inline-block;background:var(--accent2);color:var(--accent);border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+summary{font-weight:600;cursor:pointer;min-height:28px}
+.w{display:grid;grid-template-columns:96px 1fr 34px;align-items:center;gap:8px;margin-top:8px;font-size:13px}
+.w output{text-align:right;color:var(--sub)}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:28px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:13px;min-height:40px}
+.chip[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.top{display:flex;gap:12px;align-items:flex-start}
+.rank{font-size:34px;font-weight:800;line-height:1;color:var(--accent);min-width:38px;font-variant-numeric:tabular-nums}
+.item h2{font-size:16px;line-height:1.45;margin:0 0 4px}
+.meta{font-size:12.5px;color:var(--sub)}
+.bar{height:6px;border-radius:3px;background:var(--accent2);margin:10px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .3s}
+.nums{display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub);gap:6px}
+.nums b{color:var(--ink)}
+.why{margin:10px 0 6px;font-size:14px}
+.ts{font-size:13px;background:var(--accent2);border-radius:8px;padding:6px 10px;margin-top:6px}
+.lic{font-size:12.5px;font-weight:600;margin-top:8px}
+.lic.ok{color:var(--ok)}.lic.ng{color:var(--ng)}
+.est{margin-top:10px;border:1px dashed var(--accent);border-radius:10px;padding:8px 12px}.est b{font-size:20px;color:var(--accent)}.est small{display:block;color:var(--sub);font-size:12px}.go{display:inline-block;margin-top:8px;font-size:13px;color:var(--accent);font-weight:600}.num{width:90px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:36px}.row{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;flex-wrap:wrap}.empty{text-align:center;color:var(--sub);padding:30px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>週刊 海外バズ実況ランキング</h1>
+<p class="note"><span class="badge">サンプルデータ</span> 集計期間 <span id="period"></span>。実データへの差し替えは付属の weekly_ranking.py が行います。</p>
+
+<details>
+<summary>スコアの重みを調整する</summary>
+<div class="w"><label for="w0">バズ度</label><input id="w0" type="range" min="0" max="10" value="4"><output></output></div>
+<div class="w"><label for="w1">反応の濃さ</label><input id="w1" type="range" min="0" max="10" value="3"><output></output></div>
+<div class="w"><label for="w2">話題性</label><input id="w2" type="range" min="0" max="10" value="3"><output></output></div>
+<div class="w"><label for="w3">切り抜き適性</label><input id="w3" type="range" min="0" max="10" value="5"><output></output></div>
+</details>
+
+<details>
+<summary>狙える再生数の設定</summary>
+<div class="row"><label for="mine">自分のチャンネルの平均再生数</label><input class="num" id="mine" type="number" inputmode="numeric" min="0" placeholder="未入力"></div>
+<div class="row"><label for="jp">日本での視聴割合(%)</label><input class="num" id="jp" type="number" inputmode="decimal" min="0.1" step="0.1" value="2"></div>
+<p class="note">平均再生数を入れると、自分の視聴者に合わせた目安になります。未入力のときは元動画の再生数から概算します。</p>
+</details>
+<div class="chips" id="chips"></div>
+<div id="list"></div>
+</main>
+
+<script>
+/*DATA_START*/
+const META = {period: "12/13〜12/19(サンプル)"};
+const DATA = [
+{title:"世界記録の瞬間、配信者が椅子から転げ落ちる",ch:"NovaSprint",plat:"YouTube",views:1850000,subs:240000,likes:151000,comments:9800,topic:9800,fit:0.95,ok:true,ts:"41:12〜42:35",reason:"言葉が通じなくても伝わる絶叫リアクション。前後の文脈なしで1分半に収まる。"},
+{title:"ボス戦で見つけた隠しバグが配信中に発覚",ch:"PixelHarbor",plat:"Reddit",views:620000,subs:90000,likes:48000,comments:3100,topic:21400,fit:0.8,ok:true,ts:"1:03:40〜1:06:10",reason:"海外掲示板で急上昇。バグの再現手順を字幕で補うと日本でも通用する。"},
+{title:"視聴者参加ホラーで全員が同時に叫ぶ",ch:"MoonLantern",plat:"Twitch",views:410000,subs:610000,likes:22000,comments:5200,topic:7300,fit:0.9,ok:false,ts:"22:05〜23:20",reason:"チャットの流れとリアクションが同期していて切り抜き映えする。要・許諾確認。"},
+{title:"初見プレイで最難関ステージを一発クリア",ch:"KettleKnight",plat:"YouTube",views:2900000,subs:1900000,likes:210000,comments:11500,topic:11500,fit:0.55,ok:true,ts:"58:00〜1:02:30",reason:"再生数は最大だが4分以上かかり、前提知識も必要。ダイジェスト向き。"},
+{title:"ゲーム内で偶然開いた結婚式にゲストとして参加",ch:"OrbitOtter",plat:"Twitch",views:330000,subs:75000,likes:19000,comments:2400,topic:12900,fit:0.85,ok:true,ts:"15:30〜17:45",reason:"小規模チャンネルの突発ヒット。ほのぼの系で言語依存が低い。"},
+{title:"対戦相手が実は元世界王者だった展開",ch:"GlitchGarden",plat:"YouTube",views:760000,subs:520000,likes:61000,comments:4300,topic:4300,fit:0.7,ok:true,ts:"33:20〜36:00",reason:"種明かしの驚きが核。字幕で背景説明を足すと理解しやすい。"},
+{title:"配信中に猫がキーボード上を歩いてゲームが進む",ch:"BiscuitBytes",plat:"Reddit",views:280000,subs:31000,likes:36000,comments:1700,topic:30500,fit:0.92,ok:true,ts:"07:10〜07:55",reason:"45秒で完結。猫は国境を越える。Redditで圧倒的な支持。"},
+{title:"2時間かけたクラフトが一瞬で崩壊する",ch:"ForgeFolk",plat:"YouTube",views:540000,subs:410000,likes:38000,comments:3900,topic:3900,fit:0.75,ok:false,ts:"1:48:15〜1:50:40",reason:"絶望から笑いへの落差が良い。前半の積み上げ説明が必要。要・許諾確認。"}
+];
+/*DATA_END*/
+
+const $ = s => document.querySelector(s);
+const wIn = [...document.querySelectorAll('input[type=range]')];
+let plat = "すべて", okOnly = false;
+$('#period').textContent = META.period;
+
+function norm(arr){const mx=Math.max(...arr)||1, mn=Math.min(...arr);return arr.map(v=>mx===mn?50:(v-mn)/(mx-mn)*100)}
+function fmt(n){return n>=10000?(n/10000).toFixed(n>=1e6?0:1)+"万":n.toLocaleString("ja-JP")}
+
+function score(){
+  const w = wIn.map(i=>+i.value), sum = w.reduce((a,b)=>a+b,0)||1;
+  const buzz = norm(DATA.map(d=>d.views/Math.max(d.subs,1000)));
+  const eng = norm(DATA.map(d=>(d.likes+2*d.comments)/d.views));
+  const top = norm(DATA.map(d=>d.topic));
+  const fit = DATA.map(d=>d.fit*100);
+  return DATA.map((d,i)=>({...d, s:[buzz[i],eng[i],top[i],fit[i]].reduce((a,v,k)=>a+v*w[k],0)/sum, parts:[buzz[i],eng[i],top[i],fit[i]]}));
+}
+
+function man(n){return n>=10000?(n/10000).toFixed(n>=1e5?0:1)+"万":(Math.round(n/100)*100).toLocaleString("ja-JP")}
+function est(d){
+  const mine=+$('#mine').value||0, jp=(+$('#jp').value||2)/100;
+  const mid = mine>0 ? mine*(0.4+2.6*d.s/100) : d.views*jp*(0.3+0.7*d.fit);
+  return [mid*0.4, mid, mid*2.5];
+}
+function render(){
+  wIn.forEach(i=>i.nextElementSibling.textContent=i.value);
+  let rows = score().filter(d=>(plat==="すべて"||d.plat===plat)&&(!okOnly||d.ok)).sort((a,b)=>b.s-a.s);
+  $('#list').innerHTML = rows.length ? rows.map((d,i)=>`
+  <article class="item">
+    <div class="top"><div class="rank">${i+1}</div>
+      <div><h2>${d.title}</h2><div class="meta">${d.ch}・${d.plat}・${fmt(d.views)}回再生</div></div></div>
+    <div class="bar"><i style="width:${d.s.toFixed(0)}%"></i></div>
+    <div class="nums"><span>総合 <b>${d.s.toFixed(0)}</b></span><span>バズ <b>${d.parts[0].toFixed(0)}</b></span><span>反応 <b>${d.parts[1].toFixed(0)}</b></span><span>話題 <b>${d.parts[2].toFixed(0)}</b></span><span>適性 <b>${d.parts[3].toFixed(0)}</b></span></div>
+    <p class="why">${d.reason}</p>
+    <div class="ts">切り抜き候補 ${d.ts}</div>
+    ${(()=>{const e=est(d);return `<div class="est">狙える再生数 <b>約${man(e[1])}</b><small>目安 ${man(e[0])}〜${man(e[2])}回(確約ではなく概算です)</small></div>`})()}
+    ${d.url?`<a class="go" href="${d.url}${d.url.includes('?')?'&':'?'}t=${d.t0||0}s" target="_blank" rel="noopener">元動画をその位置から開く</a>`:''}
+    <div class="lic ${d.ok?'ok':'ng'}">${d.ok?'切り抜きガイドライン: 許可':'切り抜きの可否は未確認です'}</div>
+  </article>`).join('') : '<p class="empty">条件に合う動画がありません。絞り込みを解除してください。</p>';
+}
+
+const plats = ["すべて", ...new Set(DATA.map(d=>d.plat))];
+$('#chips').innerHTML = plats.map(p=>`<button class="chip" data-p="${p}" aria-pressed="${p===plat}">${p}</button>`).join('')
+  + `<button class="chip" id="okb" aria-pressed="false">切り抜きOKのみ</button>`;
+$('#chips').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.id==='okb'){okOnly=!okOnly;b.setAttribute('aria-pressed',okOnly)}
+  else{plat=b.dataset.p;document.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p===plat))}
+  render();
+});
+wIn.forEach(i=>i.addEventListener('input',render));
+try{const m=localStorage.getItem('mine');if(m)$('#mine').value=m;const j=localStorage.getItem('jp');if(j)$('#jp').value=j}catch(e){}
+['mine','jp'].forEach(id=>$('#'+id).addEventListener('input',()=>{try{localStorage.setItem(id,$('#'+id).value)}catch(e){}render()}));
+render();
+</script>
+</body>
+</html>
